@@ -7,8 +7,8 @@ Aplicación React del sistema de pedidos de gas licuado de la Distribuidora de G
 | Asignatura | DSY1104 Desarrollo Fullstack II · Duoc UC · Sección 006D · 2026 |
 | Integrante | Vicente Hueichapan Poblete |
 | Backend | [BackendStackll](https://github.com/vicenteehueichapan-boop/BackendStackll) (API, base de datos, diagramas y Swagger) |
-| Aplicación desplegada | http://3.208.18.46:8080/ |
-| Swagger (documentación viva) | http://3.208.18.46:8080/api/v1/docs/ |
+| Aplicación desplegada | http://98.93.41.179:8080/ |
+| Swagger (documentación viva) | http://98.93.41.179:8080/api/v1/docs/ |
 
 ## 1. Alcance
 
@@ -34,7 +34,7 @@ npm run dev                    # http://localhost:5173
 
 El backend debe permitir el origen `http://localhost:5173` en CORS. Las variables `VITE_` quedan públicas en el navegador: nunca contienen contraseñas ni la clave JWT.
 
-**Despliegue en EC2.** Se compila con `VITE_API_URL=/api/v1 npm run build` y nginx sirve `dist/` y reenvía `/api/v1` a la API en el mismo origen (puerto 8080). La configuración está en [`deploy/nginx-gas-volcan.conf`](deploy/nginx-gas-volcan.conf). El laboratorio de AWS Academy debe estar encendido y el grupo de seguridad debe permitir el puerto 8080 desde la red que abre la página.
+**Despliegue en EC2.** Se compila con `VITE_API_URL=/api/v1 npm run build` y nginx sirve `dist/` y reenvía `/api/v1` a la API en el mismo origen (puerto 8080). La configuración está en [`deploy/nginx-gas-volcan.conf`](deploy/nginx-gas-volcan.conf). El laboratorio de AWS Academy debe estar encendido y el grupo de seguridad permite el puerto 8080 desde cualquier red.
 
 ## 3. Organización
 
