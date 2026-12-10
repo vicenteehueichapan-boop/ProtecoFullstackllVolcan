@@ -5,10 +5,13 @@ import zonasDespacho from '../data/zonasDespacho'
 import { useSesionCliente } from '../hooks/useSesionCliente'
 import { useTituloPagina } from '../hooks/useTituloPagina'
 import { crearMensaje } from '../services/mensajeService'
+import { useProductos } from '../hooks/useProductos'
+import MapaNegocio from '../components/organisms/MapaNegocio'
 
 export default function Contacto() {
   useTituloPagina('Contacto')
   const { cliente } = useSesionCliente()
+  const { zonas } = useProductos()
   const [enviado, setEnviado] = useState(null)
   const [error, setError] = useState('')
   // Cambiar la clave vuelve a montar el formulario vacío después de un envío correcto.
@@ -63,6 +66,7 @@ export default function Contacto() {
           </Card>
         </Col>
       </Row>
+      <MapaNegocio zonas={zonas} />
     </Container>
   )
 }
