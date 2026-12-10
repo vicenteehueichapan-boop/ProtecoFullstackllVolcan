@@ -77,6 +77,7 @@ export default function BarraNavegacion({ rutaActual, alNavegar, cliente, alSali
             {cliente ? (
               <>
                 {enlace('/mis-pedidos', 'Mis pedidos')}
+                {enlace('/perfil', 'Mi perfil')}
                 <Nav.Link as="button" type="button" onClick={alSalir} className="text-start">
                   Cerrar sesión ({cliente.nombre})
                 </Nav.Link>

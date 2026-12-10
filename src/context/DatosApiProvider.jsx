@@ -89,6 +89,8 @@ export default function DatosApiProvider({ children }) {
     setAvisoSesion(''); setUsuario(cuenta)
     return cuenta
   }
+  // Tras editar el perfil se vuelve a leer la identidad desde el servidor (GET /auth/me).
+  async function refrescarSesion() { setUsuario(await sesionApi.obtenerSesion()) }
   async function registrar(datos) { const cuenta = await sesionApi.registrar(datos); setAvisoSesion(''); setUsuario(cuenta); return cuenta }
   async function salir() {
     try { await sesionApi.salir(); setAvisoSesion('Sesión cerrada.') }
@@ -144,9 +146,9 @@ export default function DatosApiProvider({ children }) {
     <ProductosContext.Provider value={catalogo}>
       <PedidosContext.Provider value={registro}>
         <UsuariosContext.Provider value={cuentas}>
-          <SesionClienteContext.Provider value={{ cliente: usuario?.rol === 'cliente' ? usuario : null, registrar, ingresar, salir, errorClientes: '', cargandoSesion }}>
+          <SesionClienteContext.Provider value={{ cliente: usuario?.rol === 'cliente' ? usuario : null, registrar, ingresar, salir, errorClientes: '', cargandoSesion, refrescarSesion }}>
             <SesionPersonalContext.Provider value={{ personal: usuario && usuario.rol !== 'cliente' ? usuario : null,
-              ingresarPersonal: (datos) => ingresar(datos, true), salirPersonal: salir, cargandoSesion }}>
+              ingresarPersonal: (datos) => ingresar(datos, true), salirPersonal: salir, cargandoSesion, refrescarSesion }}>
               <Container className="pt-2">
                 {(cargandoCatalogo || cargandoSesion || (usuario && usuarioCargado !== usuario.id)) && <p role="status">Cargando datos…</p>}
                 {avisoSesion && <Alert variant="info">{avisoSesion}</Alert>}

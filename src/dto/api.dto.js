@@ -23,6 +23,7 @@ export function usuarioRespuesta(usuario) {
 export function pedidoEntrada(datos) {
   return {
     ...datos.cliente, zonaId: datos.zona.id, tipoCliente: datos.tipoCliente,
+    ...(datos.destino && { destino: { lat: datos.destino.lat, lng: datos.destino.lng } }),
     lineas: datos.productos.map((linea) => ({ codigo: linea.codigo, cantidad: linea.cantidad, precioEsperado: linea.precioUnitario })),
   }
 }

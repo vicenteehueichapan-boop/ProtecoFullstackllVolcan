@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Alert, Col, Container, Row } from 'react-bootstrap'
 import ListaEntregas from '../components/organisms/ListaEntregas'
+import CompartirUbicacion from '../components/organisms/CompartirUbicacion'
 import { usePedidos } from '../hooks/usePedidos'
 import { useSesionPersonal } from '../hooks/useSesionPersonal'
 import { esEntregaDe } from '../utils/esEntregaDe'
@@ -44,6 +45,15 @@ export default function RepartidorEntregas() {
 
       {mensaje && <Alert variant={mensaje.tipo}>{mensaje.texto}</Alert>}
       <ListaEntregas pedidos={entregas} alCambiarEstado={avanzarEstado} />
+      {entregas.some((pedido) => pedido.estado === 'en_camino') && (
+        <section aria-labelledby="titulo-en-reparto" className="mt-4">
+          <h2 id="titulo-en-reparto" className="h5">En reparto: comparte tu ubicación</h2>
+          {entregas.filter((pedido) => pedido.estado === 'en_camino').map((pedido) => (
+            <div key={pedido.id} className="border rounded p-3 mb-3"><strong>Pedido {pedido.numero}</strong> · {pedido.direccion}
+              <CompartirUbicacion pedido={pedido} /></div>
+          ))}
+        </section>
+      )}
     </Container>
   )
 }

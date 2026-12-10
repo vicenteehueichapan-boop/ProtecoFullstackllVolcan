@@ -47,6 +47,7 @@ export default function PedidoExitoso() {
             <Button as={Link} to={`/seguimiento/${pedido.id}`} state={{ correo: pedido.cliente.correo ?? '' }} variant="danger">
               Ver seguimiento
             </Button>
+            <Button as={Link} to={`/comprobante/${pedido.id}`} variant="outline-primary">Ver comprobante</Button>
             <Button as={Link} to="/catalogo" variant="outline-secondary">Volver al catálogo</Button>
           </div>
         </Col>

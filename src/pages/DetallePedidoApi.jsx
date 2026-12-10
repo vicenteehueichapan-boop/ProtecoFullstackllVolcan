@@ -8,6 +8,7 @@ import { useSesionCliente } from '../hooks/useSesionCliente'
 import { useSesionPersonal } from '../hooks/useSesionPersonal'
 import { obtenerPedido } from '../services/pedidosApiService'
 import { useTituloPagina } from '../hooks/useTituloPagina'
+import SeguimientoMapa from '../components/organisms/SeguimientoMapa'
 
 export default function DetallePedidoApi() {
   useTituloPagina('Detalle del pedido')
@@ -50,6 +51,8 @@ function ContenidoPedido({ id, cliente, personal }) {
     {error && <Alert variant="danger">{error}</Alert>}
     {pedido && <><p>Estado: <EtiquetaEstadoPedido estado={pedido.estado} /></p><ResumenPedido pedido={pedido} />
       {pedido.repartidor && <p>Repartidor: {pedido.repartidor}</p>}
+      <Button as={Link} to={`/comprobante/${pedido.id}`} variant="outline-primary" className="me-2">Ver comprobante</Button>
+      <SeguimientoMapa pedidoId={pedido.id} />
       {pedido.estado === 'pendiente' && (cliente || personal?.rol === 'administracion') && <Button className="my-3" variant="outline-danger" onClick={() => setConfirmacion(true)}>Eliminar pedido pendiente</Button>}
     </>}
     <div><Link to={cliente ? '/mis-pedidos' : personal?.rol === 'operadora' ? '/operadora/pedidos' : personal?.rol === 'repartidor' ? '/repartidor/entregas' : '/administracion/pedidos'}>Volver a pedidos</Link></div>

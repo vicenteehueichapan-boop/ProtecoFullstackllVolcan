@@ -1,9 +1,12 @@
 import { Card, Col, Container, Row } from 'react-bootstrap'
 import empresa from '../data/empresa'
 import { useTituloPagina } from '../hooks/useTituloPagina'
+import { useProductos } from '../hooks/useProductos'
+import MapaNegocio from '../components/organisms/MapaNegocio'
 
 export default function Nosotros() {
   useTituloPagina('Nosotros')
+  const { zonas } = useProductos()
 
   return (
     <Container as="section" className="py-5">
@@ -46,6 +49,8 @@ export default function Nosotros() {
           </Col>
         ))}
       </Row>
+
+      <MapaNegocio zonas={zonas} />
 
       <p className="text-secondary small mt-4 mb-0">
         Proyecto académico individual de Vicente Hueichapan para DSY1104 Desarrollo Fullstack II.

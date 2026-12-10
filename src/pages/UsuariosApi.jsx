@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Alert, Button, Form, Modal, Table } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
 import FormularioPersonal from '../components/organisms/FormularioPersonal'
 import { useUsuarios } from '../hooks/useUsuarios'
 import { useTituloPagina } from '../hooks/useTituloPagina'
@@ -69,6 +70,7 @@ export default function UsuariosApi() {
       <tbody>{[...personal, ...clientes].map((usuario) => <tr key={usuario.id}>
         <td>{usuario.nombre} {usuario.apellidos}</td><td>{usuario.correo}</td><td>{usuario.rol}</td><td>{usuario.activo ? 'Activo' : 'Desactivado'}</td>
         <td><div className="d-flex flex-wrap gap-2"><Button size="sm" variant="outline-primary" aria-label={`Editar a ${usuario.nombre} ${usuario.apellidos}`} onClick={() => setEditando(usuario)}>Editar</Button>
+          <Button as={Link} size="sm" variant="outline-secondary" to={`/administracion/usuarios/${usuario.id}/historial`} aria-label={`Historial de ${usuario.nombre} ${usuario.apellidos}`}>Historial</Button>
           {usuario.activo && <Button size="sm" variant="outline-danger" aria-label={`Desactivar a ${usuario.nombre} ${usuario.apellidos}`} onClick={() => setDesactivando(usuario)}>Desactivar</Button>}</div></td>
       </tr>)}</tbody></Table></div>{personal.length + clientes.length === 0 && <p>No hay cuentas para mostrar.</p>}
     <Modal show={creando} onHide={() => setCreando(false)} aria-labelledby="titulo-crear-usuario"><Modal.Header closeButton closeLabel="Cerrar"><Modal.Title id="titulo-crear-usuario">Crear cuenta del personal</Modal.Title></Modal.Header>

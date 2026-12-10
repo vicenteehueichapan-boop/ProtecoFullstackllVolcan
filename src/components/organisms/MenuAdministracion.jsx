@@ -5,7 +5,11 @@ const SECCIONES_ADMINISTRACION = [
   { ruta: '/administracion', texto: 'Panel' },
   { ruta: '/administracion/pedidos', texto: 'Pedidos' },
   { ruta: '/administracion/productos', texto: 'Catálogo' },
+  { ruta: '/administracion/categorias', texto: 'Categorías' },
   { ruta: '/administracion/usuarios', texto: 'Usuarios' },
+  { ruta: '/administracion/criticos', texto: 'Ítems críticos' },
+  { ruta: '/administracion/reportes', texto: 'Reportes' },
+  { ruta: '/administracion/cobros', texto: 'Cobros' },
 ]
 
 // Menú del panel. Sin router: la plantilla le entrega la ruta actual y alNavegar.
