@@ -17,6 +17,7 @@ export default function BarraPersonal({ personal, alSalir, alNavegar }) {
         <Navbar.Collapse id="menu-personal">
           <Nav className="ms-auto">
             <Nav.Link href="/personal" onClick={(evento) => seguir(evento, '/personal')} eventKey="personal">Mi área de trabajo</Nav.Link>
+            {personal && <Nav.Link href="/personal/perfil" onClick={(evento) => seguir(evento, '/personal/perfil')} eventKey="perfil">Mi perfil</Nav.Link>}
             <Nav.Link href="/" onClick={(evento) => seguir(evento, '/')} eventKey="tienda">Volver a la tienda</Nav.Link>
           </Nav>
           {personal && <Button variant="outline-secondary" onClick={alSalir}>Cerrar sesión del personal</Button>}

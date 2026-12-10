@@ -30,6 +30,15 @@ import DetallePedidoApi from './pages/DetallePedidoApi'
 const AdministrarProductos = lazy(() => import('./pages/AdministrarProductos'))
 const AdministrarUsuarios = lazy(() => import('./pages/UsuariosApi'))
 import OperadoraPedidos from './pages/OperadoraPedidos'
+import { Container } from 'react-bootstrap'
+import MiPerfil from './pages/MiPerfil'
+import ComprobantePedido from './pages/ComprobantePedido'
+const AdministrarCategorias = lazy(() => import('./pages/AdministrarCategorias'))
+const ProductosCriticos = lazy(() => import('./pages/ProductosCriticos'))
+const ReportesDistribucion = lazy(() => import('./pages/ReportesDistribucion'))
+const RegistroCobros = lazy(() => import('./pages/RegistroCobros'))
+const HistorialUsuario = lazy(() => import('./pages/HistorialUsuario'))
+const ROLES_PERSONAL = ['administracion', 'operadora', 'repartidor']
 import RepartidorEntregas from './pages/RepartidorEntregas'
 
 // Mapa de rutas de la aplicación (Guía 16): BrowserRouter se usa una sola vez y los
@@ -58,10 +67,15 @@ function App() {
                       <Route path="pedido-confirmado/:id" element={<PedidoExitoso />} />
                       <Route path="seguimiento" element={<MisPedidos />} />
                       <Route path="seguimiento/:id" element={<DetallePedidoApi />} />
+                      <Route path="comprobante/:id" element={<ComprobantePedido />} />
+                      <Route path="perfil" element={<MiPerfil />} />
                       <Route path="*" element={<PaginaNoEncontrada />} />
                     </Route>
                     <Route element={<PlantillaPersonal />}>
                       <Route path="personal" element={<AccesoPersonal />} />
+                      <Route element={<AccesoPorRol roles={ROLES_PERSONAL} />}>
+                        <Route path="personal/perfil" element={<MiPerfil />} />
+                      </Route>
                       <Route element={<AccesoPorRol roles={['administracion']} />}>
                         <Route path="administracion" element={<PlantillaAdministracion />}>
                           <Route index element={<PanelAdministracion />} />
@@ -69,10 +83,16 @@ function App() {
                           <Route path="pedidos/:id" element={<DetallePedidoApi />} />
                           <Route path="productos" element={<AdministrarProductos />} />
                           <Route path="usuarios" element={<AdministrarUsuarios />} />
+                          <Route path="usuarios/:id/historial" element={<HistorialUsuario />} />
+                          <Route path="categorias" element={<AdministrarCategorias />} />
+                          <Route path="criticos" element={<ProductosCriticos />} />
+                          <Route path="reportes" element={<ReportesDistribucion />} />
+                          <Route path="cobros" element={<RegistroCobros />} />
                         </Route>
                       </Route>
                       <Route element={<AccesoPorRol roles={['operadora']} />}>
                         <Route path="operadora/pedidos" element={<OperadoraPedidos />} />
+                        <Route path="operadora/reportes" element={<Container className="py-5"><ReportesDistribucion /></Container>} />
                       </Route>
                       <Route element={<AccesoPorRol roles={['repartidor']} />}>
                         <Route path="repartidor/entregas" element={<RepartidorEntregas />} />
