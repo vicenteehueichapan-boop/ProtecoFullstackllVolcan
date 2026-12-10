@@ -15,12 +15,12 @@ Aplicación React del sistema de pedidos de gas licuado de la Distribuidora de G
 | Rol | Funciones |
 |---|---|
 | Visitante | Catálogo con búsqueda y categorías, detalle con tarifas, carrito, registro e ingreso. |
-| Cliente | Confirmar pedidos, ver solo sus pedidos y eliminar uno pendiente sin asignar. |
-| Operadora | Ver los pedidos del día y asignarlos a un repartidor activo. |
-| Repartidor | Ver solo sus asignaciones y marcarlas en camino y entregadas. |
-| Administración | CRUD de productos y de cuentas del personal, roles, baja lógica y consulta de pedidos. |
+| Cliente | Confirmar pedidos marcando el punto de entrega en el mapa, ver solo sus pedidos, su comprobante y el mapa con la ubicación del repartidor, y editar su perfil. |
+| Operadora | Ver los pedidos del día en lista y en mapa, asignarlos o reasignarlos y consultar reportes, disponibilidad e ítems críticos. |
+| Repartidor | Ver solo sus asignaciones, marcarlas en camino y entregadas y compartir su ubicación (GPS o mapa). |
+| Administración | CRUD de productos, categorías y cuentas del personal; roles y baja lógica; historial por usuario; ítems críticos, reportes y registro de cobros. |
 
-Las páginas informativas de EP2 (Nosotros, Blog y Contacto) se conservan sin backend. Reportes, categorías editables, productos críticos, perfil, comprobantes y mapa corresponden al examen final.
+Nosotros y Contacto muestran el mapa interactivo del local y de las zonas de despacho (Leaflet y OpenStreetMap). El blog se conserva de la EP2.
 
 ## 2. Cómo ejecutar
 
@@ -86,4 +86,8 @@ npm run lint
 npm run build
 ```
 
-Resultado: **30 pruebas aprobadas en 14 archivos** (formularios, sesión, servicios, rutas y utilidades), lint sin errores y compilación correcta. Además se recorrieron en el navegador, con la API real, el registro, el login con recarga, la confirmación de pedido, la asignación, la entrega, el bloqueo por rol, el CRUD del personal y el CRUD de productos. El catálogo se revisó en 360, 768 y 1280 px.
+```bash
+npm run test:cov   # resultados y cobertura (V8)
+```
+
+Resultado: **179 pruebas aprobadas en 66 archivos**, lint sin errores y compilación correcta. Cobertura: **57,6 % de instrucciones, 60,2 % de ramas, 54,7 % de funciones y 58,4 % de líneas**. Incluye átomos, moléculas y organismos, validaciones, servicios Axios con la API simulada, mapas (con Leaflet reemplazado por un doble de prueba), perfil, categorías, comprobante, reportes, cobros e historial. El detalle está en el documento de cobertura del testing. Además se recorrieron en el navegador, con la API real, el registro, el login con recarga, la confirmación de pedido, la asignación, la entrega, el bloqueo por rol, el CRUD del personal y el CRUD de productos. El catálogo se revisó en 360, 768 y 1280 px.
