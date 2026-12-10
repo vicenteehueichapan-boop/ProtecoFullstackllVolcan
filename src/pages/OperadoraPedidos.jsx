@@ -6,6 +6,10 @@ import { usePedidos } from '../hooks/usePedidos'
 import { useTituloPagina } from '../hooks/useTituloPagina'
 import { useUsuarios } from '../hooks/useUsuarios'
 import { pedidosParaOperadora } from '../utils/pedidosParaOperadora'
+import { Link } from 'react-router-dom'
+import MapaGasVolcan from '../components/organisms/MapaGasVolcan'
+import { useProductos } from '../hooks/useProductos'
+import { centroDe, marcadoresDePedidos } from '../utils/mapa'
 
 export default function OperadoraPedidos() {
   useTituloPagina('Pedidos del día')
@@ -19,6 +23,8 @@ export default function OperadoraPedidos() {
   const ahora = useAhora()
   // Se calcula durante el renderizado: los del día y los que siguen sin entregar.
   const pedidosDelDia = pedidosParaOperadora(pedidos, ahora)
+  const { zonas } = useProductos()
+  const marcadores = marcadoresDePedidos(pedidosDelDia, zonas)
 
   function seleccionarRepartidor(id, repartidor) {
     setSelecciones((actuales) => ({ ...actuales, [id]: repartidor }))
@@ -43,7 +49,15 @@ export default function OperadoraPedidos() {
       <p className="text-secondary">
         Pedidos de hoy y los de días anteriores que aún no se entregan. Asigna cada pendiente a un repartidor activo.
       </p>
+      <p><Link to="/operadora/reportes">Ver reportes, disponibilidad e ítems críticos</Link></p>
       {mensaje && <Alert variant={mensaje.tipo}>{mensaje.texto}</Alert>}
+      {marcadores.length > 0 && (
+        <section aria-labelledby="titulo-mapa-dia" className="mb-4">
+          <h2 id="titulo-mapa-dia" className="h5">Mapa de los pedidos del día</h2>
+          <p className="text-secondary small mb-2">Color por estado: amarillo pendiente, azul asignado, naranjo en camino, verde entregado.</p>
+          <MapaGasVolcan centro={centroDe(marcadores)} zoom={12} marcadores={marcadores} etiqueta="Mapa de los pedidos del día" />
+        </section>
+      )}
       <ListaPedidosDelDia
         pedidos={pedidosDelDia}
         repartidores={repartidores}

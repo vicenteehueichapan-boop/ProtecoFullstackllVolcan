@@ -5,6 +5,8 @@ import BotonAccion from '../components/atoms/BotonAccion'
 import ResumenPedido from '../components/molecules/ResumenPedido'
 import FormularioEntrega from '../components/organisms/FormularioEntrega'
 import ResultadoPedidoFallido from '../components/organisms/ResultadoPedidoFallido'
+import SelectorPuntoEntrega from '../components/organisms/SelectorPuntoEntrega'
+import { puntoDeEntrega, UBICACION_NEGOCIO } from '../utils/mapa'
 
 import { useCarrito } from '../hooks/useCarrito'
 import { usePedidos } from '../hooks/usePedidos'
@@ -84,6 +86,8 @@ export default function ConfirmarPedido() {
           {borrador && (
             <>
               <ResumenPedido pedido={borrador} />
+              <SelectorPuntoEntrega punto={borrador.destino} centroZona={puntoDeEntrega({ zonaId: borrador.zona.id }, zonasDespacho) ?? UBICACION_NEGOCIO}
+                alCambiar={(destino) => setBorrador({ ...borrador, destino })} />
               <div className="d-flex flex-wrap gap-3 my-4">
                 <BotonAccion variante="danger" disabled={enviando} onClick={confirmar}>Confirmar pedido</BotonAccion>
                 <BotonAccion variante="outline-secondary" onClick={() => setBorrador(null)}>Corregir datos</BotonAccion>
