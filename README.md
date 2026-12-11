@@ -7,8 +7,8 @@ Aplicación React del sistema de pedidos de gas licuado de la Distribuidora de G
 | Asignatura | DSY1104 Desarrollo Fullstack II · Duoc UC · Sección 006D · 2026 |
 | Integrante | Vicente Hueichapan Poblete |
 | Backend | [BackendStackll](https://github.com/vicenteehueichapan-boop/BackendStackll) (API, base de datos, diagramas y Swagger) |
-| Aplicación desplegada | http://98.93.41.179:8080/ |
-| Swagger (documentación viva) | http://98.93.41.179:8080/api/v1/docs/ |
+| Aplicación desplegada | http://100.53.210.65:8080/ |
+| Swagger (documentación viva) | http://100.53.210.65:8080/api/v1/docs/ |
 
 ## 1. Alcance
 
